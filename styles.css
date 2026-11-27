@@ -560,6 +560,20 @@
   }
 
   .site-header.is-wide {
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+
+    .site-logo {
+      justify-self: start;
+      margin-inline-end: 0;
+    }
+
+    .site-nav {
+      justify-self: center;
+    }
+
     .menu-button {
       display: none;
     }
@@ -598,6 +612,7 @@
 
     .header-actions {
       display: flex;
+      justify-self: end;
     }
   }
 
