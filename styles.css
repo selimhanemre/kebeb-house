@@ -829,10 +829,13 @@
     overflow-x: auto;
     scroll-snap-type: x proximity;
     gap: 0.75rem;
-    padding-block: 0.15rem 0.6rem;
+    padding-block: 0.15rem 0.35rem;
     margin-block-start: 1.5rem;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-brass) transparent;
+    scrollbar-width: none;
+  }
+
+  .tactile-materials::-webkit-scrollbar {
+    display: none;
   }
 
   .material-chip {
@@ -858,6 +861,92 @@
 
     .material-chip {
       flex: none;
+    }
+  }
+
+  /* Persistent Mobile Slider Track + Step Controls */
+  .slider-ui {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 0.65rem;
+    margin-block-start: 0.65rem;
+  }
+
+  .slider-step-btn {
+    display: grid;
+    place-items: center;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-pewter-edge);
+    background-color: var(--color-tile-white);
+    color: var(--color-walnut-ink);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+
+  .slider-step-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .slider-step-btn:hover:not(:disabled) {
+    border-color: var(--color-brick);
+  }
+
+  .slider-track {
+    position: relative;
+    inline-size: 100%;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background-color: #d6cfc5;
+    overflow: hidden;
+  }
+
+  .slider-thumb {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--thumb-width, 35%);
+    border-radius: 999px;
+    background-color: var(--color-brick);
+    transform: translateX(var(--thumb-x, 0%));
+    transition: transform 0.08s linear;
+  }
+
+  .slider-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .slider-ui-dark .slider-step-btn {
+    background-color: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.28);
+    color: var(--color-tile-white);
+  }
+
+  .slider-ui-dark .slider-track {
+    background-color: rgb(255 255 255 / 0.24);
+  }
+
+  .slider-ui-dark .slider-thumb {
+    background-color: var(--color-brass-light);
+  }
+
+  .slider-ui-dark .slider-count {
+    color: #e4d9cb;
+  }
+
+  @media (min-width: 48rem) {
+    .slider-ui {
+      display: none;
     }
   }
 
@@ -1025,9 +1114,12 @@
       overflow-x: auto;
       scroll-snap-type: x proximity;
       gap: 0.85rem;
-      padding-block: 0.25rem 0.75rem;
-      scrollbar-width: thin;
-      scrollbar-color: var(--color-brass-light) transparent;
+      padding-block: 0.25rem 0.35rem;
+      scrollbar-width: none;
+    }
+
+    .reviews-grid::-webkit-scrollbar {
+      display: none;
     }
 
     .review-card {
@@ -1380,63 +1472,36 @@
     grid-template-rows: auto 1fr auto;
   }
 
-  .dish-card[data-search-hidden="true"],
-  .extra-plate-item[data-search-hidden="true"] {
+  .dish-card[data-search-hidden="true"] {
     display: none;
   }
 
-  /* Compact strip for plates without separate photos yet */
-  .extra-plates-strip {
-    margin-block-start: 1.75rem;
-    padding: 1.25rem;
-    border-radius: var(--radius-md);
-    background-color: var(--color-tile-white);
-    border: 1px solid var(--color-pewter-edge);
+  /* Compact top-3 view on mobile with View All toggle */
+  @media (max-width: 47.99rem) {
+    .tab-panels-stage:not(.is-searching) .dish-grid.is-mobile-collapsed > .dish-card:nth-child(n + 4) {
+      display: none;
+    }
   }
 
-  .extra-plates-strip[data-search-hidden="true"] {
+  .menu-expand-bar {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 1.25rem;
+  }
+
+  .menu-expand-btn {
+    inline-size: 100%;
+    max-inline-size: 24rem;
+  }
+
+  .tab-panels-stage.is-searching .menu-expand-bar {
     display: none;
   }
 
-  .extra-plates-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding-block-end: 0.85rem;
-    margin-block-end: 0.85rem;
-    border-block-end: 1px solid var(--color-pewter-sheen);
-  }
-
-  .extra-plates-head h3 {
-    font-size: 1.35rem;
-    color: var(--color-walnut-ink);
-  }
-
-  .extra-plates-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: 1.15rem;
-  }
-
-  .extra-plate-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .extra-plate-item strong {
-    display: block;
-    font-size: 0.96rem;
-    color: var(--color-walnut-ink);
-    margin-block-end: 0.2rem;
-  }
-
-  .extra-plate-item p {
-    font-size: 0.87rem;
-    color: var(--text-secondary);
+  @media (min-width: 48rem) {
+    .menu-expand-bar {
+      display: none;
+    }
   }
 
   .diet-badge {
@@ -1570,9 +1635,12 @@
       overflow-x: auto;
       scroll-snap-type: x proximity;
       gap: 0.85rem;
-      padding-block: 0.25rem 0.75rem;
-      scrollbar-width: thin;
-      scrollbar-color: var(--color-brick) transparent;
+      padding-block: 0.25rem 0.35rem;
+      scrollbar-width: none;
+    }
+
+    .order-options-grid::-webkit-scrollbar {
+      display: none;
     }
 
     .order-card {
@@ -1902,6 +1970,12 @@
   .footer-nav ul {
     display: grid;
     gap: 0.45rem;
+  }
+
+  @media (max-width: 55.99rem) {
+    .footer-nav {
+      display: none;
+    }
   }
 
   .footer-nav a,

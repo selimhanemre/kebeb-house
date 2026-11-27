@@ -181,7 +181,7 @@
             Meals arrive unhurried at your table, often finished with complimentary glasses of hot brewed Turkish tea and friendly conversation from our family-run kitchen.
           </p>
 
-          <ul class="tactile-materials" aria-label="Dining room atmosphere">
+          <ul id="materials-slider" class="tactile-materials" aria-label="Dining room atmosphere">
             <li class="material-chip material-brick">
               <span class="swatch" aria-hidden="true"></span>
               <div>
@@ -211,6 +211,12 @@
               </div>
             </li>
           </ul>
+          <div class="slider-ui" data-slider-for="materials-slider">
+            <button type="button" class="slider-step-btn" data-dir="-1" aria-label="Scroll dining elements left">‹</button>
+            <div class="slider-track" aria-hidden="true"><div class="slider-thumb"></div></div>
+            <span class="slider-count" aria-hidden="true">1 / 4</span>
+            <button type="button" class="slider-step-btn" data-dir="1" aria-label="Scroll dining elements right">›</button>
+          </div>
         </div>
       </div>
     </section>
@@ -246,7 +252,7 @@
           </div>
         </div>
 
-        <div class="reviews-grid">
+        <div id="reviews-slider" class="reviews-grid">
           <article class="review-card reveal-item">
             <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
             <h3>"Best Garlic Sauce &amp; Lamb Shank"</h3>
@@ -290,6 +296,13 @@
               <cite>DoorDash &amp; Dine-In Guest Favorites</cite>
             </footer>
           </article>
+        </div>
+
+        <div class="slider-ui slider-ui-dark" data-slider-for="reviews-slider">
+          <button type="button" class="slider-step-btn" data-dir="-1" aria-label="Previous review">‹</button>
+          <div class="slider-track" aria-hidden="true"><div class="slider-thumb"></div></div>
+          <span class="slider-count" aria-hidden="true">1 / 4</span>
+          <button type="button" class="slider-step-btn" data-dir="1" aria-label="Next review">›</button>
         </div>
 
         <div class="reviews-cta-row">
@@ -356,7 +369,7 @@
             <!-- PANEL 1: KEBAB PLATES -->
             <div role="tabpanel" id="panel-plates" aria-labelledby="tab-plates" tabindex="0">
               <div class="panel-inner">
-                <div class="dish-grid">
+                <div id="grid-plates" class="dish-grid is-mobile-collapsed">
                   <article class="dish-card" data-dish="adana-kebab-plate" data-tags="lamb beef halal spicy charcoal favorite">
                     <picture>
                       <source type="image/webp" srcset="images/adana-kebab-plate-480.webp 480w, images/adana-kebab-plate-800.webp 800w" sizes="(max-width: 640px) 92vw, 380px">
@@ -389,22 +402,6 @@
                     </footer>
                   </article>
 
-                  <article class="dish-card" data-dish="beyti-sarma-plate" data-tags="lamb beef flatbread tomato garlic yogurt turkish">
-                    <picture>
-                      <source type="image/webp" srcset="images/beyti-sarma-plate-480.webp 480w, images/beyti-sarma-plate-800.webp 800w" sizes="(max-width: 640px) 92vw, 380px">
-                      <img src="images/beyti-sarma-plate-800.jpg" alt="Beyti Sarma Plate showing sliced wrapped kebab pinwheels topped with warm tomato sauce alongside rice, salad, and sauces" width="800" height="480" loading="lazy">
-                    </picture>
-                    <header>
-                      <h3><span lang="tr">Beyti Sarma</span> Plate</h3>
-                      <span class="price-tag">$16.99</span>
-                    </header>
-                    <p>Seasoned <span lang="tr">Adana</span> kebab wrapped in flatbread, baked and sliced into tender pinwheels topped with warm tomato sauce, creamy garlic tzatziki, and red hot sauce.</p>
-                    <footer>
-                      <span class="diet-badge">Chef Specialty</span>
-                      <button type="button" class="btn-dish-detail" data-open-dish="beyti-sarma-plate">Details &amp; Order <span class="visually-hidden">for Beyti Sarma Plate</span></button>
-                    </footer>
-                  </article>
-
                   <article class="dish-card" data-dish="lamb-shank-plate" data-tags="lamb braised rice gravy gluten-friendly favorite">
                     <picture>
                       <source type="image/webp" srcset="images/lamb-shank-plate-480.webp 480w, images/lamb-shank-plate-800.webp 800w" sizes="(max-width: 640px) 92vw, 380px">
@@ -418,6 +415,22 @@
                     <footer>
                       <span class="diet-badge">Top Reviewed</span>
                       <button type="button" class="btn-dish-detail" data-open-dish="lamb-shank-plate">Details &amp; Order <span class="visually-hidden">for Braised Lamb Shank Plate</span></button>
+                    </footer>
+                  </article>
+
+                  <article class="dish-card" data-dish="beyti-sarma-plate" data-tags="lamb beef flatbread tomato garlic yogurt turkish">
+                    <picture>
+                      <source type="image/webp" srcset="images/beyti-sarma-plate-480.webp 480w, images/beyti-sarma-plate-800.webp 800w" sizes="(max-width: 640px) 92vw, 380px">
+                      <img src="images/beyti-sarma-plate-800.jpg" alt="Beyti Sarma Plate showing sliced wrapped kebab pinwheels topped with warm tomato sauce alongside rice, salad, and sauces" width="800" height="480" loading="lazy">
+                    </picture>
+                    <header>
+                      <h3><span lang="tr">Beyti Sarma</span> Plate</h3>
+                      <span class="price-tag">$16.99</span>
+                    </header>
+                    <p>Seasoned <span lang="tr">Adana</span> kebab wrapped in flatbread, baked and sliced into tender pinwheels topped with warm tomato sauce, creamy garlic tzatziki, and red hot sauce.</p>
+                    <footer>
+                      <span class="diet-badge">Chef Specialty</span>
+                      <button type="button" class="btn-dish-detail" data-open-dish="beyti-sarma-plate">Details &amp; Order <span class="visually-hidden">for Beyti Sarma Plate</span></button>
                     </footer>
                   </article>
 
@@ -550,28 +563,17 @@
                   </article>
                 </div>
 
-                <!-- Separate compact strip for additional plates without dedicated photos yet -->
-                <div class="extra-plates-strip" aria-label="Additional plates served daily">
-                  <div class="extra-plates-head">
-                    <h3>Additional Plates Served Daily</h3>
-                    <a class="text-action-link" href="tel:+15012464597">Call (501) 246-4597 for Pickup</a>
-                  </div>
-                  <div class="extra-plates-grid">
-                    <div class="extra-plate-item" data-tags="beef lamb doner gyro rice salad">
-                      <div>
-                        <strong>Beef Doner Plate</strong>
-                        <p>Roasted stacks of seasoned beef &amp; lamb sliced thin, topped with house tzatziki and served with saffron rice and salad.</p>
-                      </div>
-                      <span class="price-tag">$14.99</span>
-                    </div>
-                    <div class="extra-plate-item" data-tags="chicken fajita peppers onions rice salad">
-                      <div>
-                        <strong>Chicken Fajita Plate</strong>
-                        <p>Chargrilled marinated chicken sautéed with sweet bell peppers and onions, served with yellow rice, garden salad, and sauces.</p>
-                      </div>
-                      <span class="price-tag">$15.99</span>
-                    </div>
-                  </div>
+                <div class="menu-expand-bar">
+                  <button
+                    type="button"
+                    class="btn btn-partner menu-expand-btn"
+                    aria-expanded="false"
+                    aria-controls="grid-plates"
+                    data-expand-label="View All 12 Kebab Plates"
+                    data-collapse-label="Show Top 3 Plates"
+                  >
+                    View All 12 Kebab Plates
+                  </button>
                 </div>
               </div>
             </div>
@@ -579,7 +581,7 @@
             <!-- PANEL 2: SANDWICHES & TURKISH PIDES -->
             <div role="tabpanel" id="panel-wraps" aria-labelledby="tab-wraps" hidden="until-found">
               <div class="panel-inner">
-                <div class="dish-grid">
+                <div id="grid-wraps" class="dish-grid is-mobile-collapsed">
                   <article class="dish-card dish-card-text-only" data-tags="aleppo sandwich wrap lamb beef spicy">
                     <header>
                       <h3>Aleppo Kebab Sandwich</h3>
@@ -652,13 +654,26 @@
                     </footer>
                   </article>
                 </div>
+
+                <div class="menu-expand-bar">
+                  <button
+                    type="button"
+                    class="btn btn-partner menu-expand-btn"
+                    aria-expanded="false"
+                    aria-controls="grid-wraps"
+                    data-expand-label="View All 6 Sandwiches &amp; Pides"
+                    data-collapse-label="Show Top 3 Items"
+                  >
+                    View All 6 Sandwiches &amp; Pides
+                  </button>
+                </div>
               </div>
             </div>
 
             <!-- PANEL 3: MEZZE, SOUPS & SALADS -->
             <div role="tabpanel" id="panel-mezze" aria-labelledby="tab-mezze" hidden="until-found">
               <div class="panel-inner">
-                <div class="dish-grid">
+                <div id="grid-mezze" class="dish-grid is-mobile-collapsed">
                   <article class="dish-card" data-dish="stuffed-grape-leaves" data-tags="dolma sarma grape leaves vegetarian vegan appetizer">
                     <picture>
                       <source type="image/webp" srcset="images/stuffed-grape-leaves-480.webp 480w, images/stuffed-grape-leaves-800.webp 800w" sizes="(max-width: 640px) 92vw, 380px">
@@ -750,6 +765,19 @@
                       <a class="text-action-link" href="tel:+15012464597">Call to Add to Pickup <span class="visually-hidden">for Mezze and Sides</span></a>
                     </footer>
                   </article>
+                </div>
+
+                <div class="menu-expand-bar">
+                  <button
+                    type="button"
+                    class="btn btn-partner menu-expand-btn"
+                    aria-expanded="false"
+                    aria-controls="grid-mezze"
+                    data-expand-label="View All 6 Mezze &amp; Salads"
+                    data-collapse-label="Show Top 3 Items"
+                  >
+                    View All 6 Mezze &amp; Salads
+                  </button>
                 </div>
               </div>
             </div>
@@ -859,7 +887,7 @@
           <h2 id="order-heading">Three Ways to Enjoy Kebab House Tonight</h2>
         </div>
 
-        <div class="order-options-grid">
+        <div id="order-slider" class="order-options-grid">
           <article class="order-card order-card-featured reveal-item">
             <span class="recommended-pill">Best Value · 0% App Markup</span>
             <h3>Call for Fee-Less Pickup</h3>
@@ -931,6 +959,13 @@
               </a>
             </div>
           </article>
+        </div>
+
+        <div class="slider-ui" data-slider-for="order-slider">
+          <button type="button" class="slider-step-btn" data-dir="-1" aria-label="Previous ordering option">‹</button>
+          <div class="slider-track" aria-hidden="true"><div class="slider-thumb"></div></div>
+          <span class="slider-count" aria-hidden="true">1 / 3</span>
+          <button type="button" class="slider-step-btn" data-dir="1" aria-label="Next ordering option">›</button>
         </div>
       </div>
     </section>

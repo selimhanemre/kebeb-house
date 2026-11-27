@@ -249,8 +249,6 @@
       document.querySelector(`[role="tabpanel"][aria-labelledby="${tab.id}"]`)
     );
     const cards = Array.from(document.querySelectorAll(".dish-card"));
-    const extraStrip = document.querySelector(".extra-plates-strip");
-    const extraItems = Array.from(document.querySelectorAll(".extra-plate-item"));
     const ledgerRows = Array.from(document.querySelectorAll(".menu-ledger-table tbody tr"));
 
     function selectTab(targetTab, shouldFocus = false) {
@@ -289,8 +287,6 @@
           clearBtn.hidden = true;
           stage?.classList.remove("is-searching");
           cards.forEach((card) => card.removeAttribute("data-search-hidden"));
-          extraItems.forEach((item) => item.removeAttribute("data-search-hidden"));
-          extraStrip?.removeAttribute("data-search-hidden");
           ledgerRows.forEach((row) => { row.hidden = false; });
           statusEl.textContent = "";
         }
@@ -352,8 +348,6 @@
       if (!query) {
         stage?.classList.remove("is-searching");
         cards.forEach((card) => card.removeAttribute("data-search-hidden"));
-        extraItems.forEach((item) => item.removeAttribute("data-search-hidden"));
-        extraStrip?.removeAttribute("data-search-hidden");
         ledgerRows.forEach((row) => { row.hidden = false; });
         const activeTab = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
         selectTab(activeTab);
@@ -367,9 +361,8 @@
       panels.forEach((panel) => {
         if (!panel) return;
         const panelCards = Array.from(panel.querySelectorAll(".dish-card"));
-        const panelExtras = Array.from(panel.querySelectorAll(".extra-plate-item"));
 
-        if (panelCards.length > 0 || panelExtras.length > 0) {
+        if (panelCards.length > 0) {
           let panelMatches = 0;
           panelCards.forEach((card) => {
             const text = `${card.textContent} ${card.dataset.tags || ""}`.toLowerCase();
@@ -380,21 +373,6 @@
               panelMatches++;
             }
           });
-
-          let extraMatches = 0;
-          panelExtras.forEach((item) => {
-            const text = `${item.textContent} ${item.dataset.tags || ""}`.toLowerCase();
-            const hit = text.includes(query);
-            item.toggleAttribute("data-search-hidden", !hit);
-            if (hit) {
-              matches++;
-              panelMatches++;
-              extraMatches++;
-            }
-          });
-          if (panel.contains(extraStrip)) {
-            extraStrip?.toggleAttribute("data-search-hidden", extraMatches === 0);
-          }
 
           if (panelMatches > 0) {
             panel.removeAttribute("hidden");
@@ -543,8 +521,91 @@
     });
   }
 
+  /* 6. Persistent Mobile Slider Track & Step Buttons */
+  function initMobileSliders() {
+    const controls = Array.from(document.querySelectorAll(".slider-ui[data-slider-for]"));
+    controls.forEach((bar) => {
+      const scroller = document.getElementById(bar.dataset.sliderFor);
+      const thumb = bar.querySelector(".slider-thumb");
+      const countEl = bar.querySelector(".slider-count");
+      const prevBtn = bar.querySelector('[data-dir="-1"]');
+      const nextBtn = bar.querySelector('[data-dir="1"]');
+      if (!scroller || !thumb) return;
+
+      const items = Array.from(scroller.children);
+
+      function syncSlider() {
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        if (maxScroll <= 2) {
+          thumb.style.setProperty("--thumb-width", "100%");
+          thumb.style.setProperty("--thumb-x", "0%");
+          if (prevBtn) prevBtn.disabled = true;
+          if (nextBtn) nextBtn.disabled = true;
+          return;
+        }
+        const ratio = Math.min(1, Math.max(0.22, scroller.clientWidth / scroller.scrollWidth));
+        const widthPct = ratio * 100;
+        const progress = Math.min(1, Math.max(0, scroller.scrollLeft / maxScroll));
+        // translateX percentage on thumb is relative to thumb's own width
+        const maxShiftPct = ((100 - widthPct) / widthPct) * 100;
+        thumb.style.setProperty("--thumb-width", `${widthPct.toFixed(1)}%`);
+        thumb.style.setProperty("--thumb-x", `${(progress * maxShiftPct).toFixed(1)}%`);
+
+        if (prevBtn) prevBtn.disabled = scroller.scrollLeft <= 4;
+        if (nextBtn) nextBtn.disabled = scroller.scrollLeft >= maxScroll - 4;
+
+        if (countEl && items.length > 0) {
+          const itemStride = scroller.scrollWidth / items.length;
+          const activeIndex = Math.min(
+            items.length,
+            Math.max(1, Math.round(scroller.scrollLeft / itemStride) + 1)
+          );
+          countEl.textContent = `${activeIndex} / ${items.length}`;
+        }
+      }
+
+      bar.addEventListener("click", (event) => {
+        const btn = event.target.closest(".slider-step-btn");
+        if (!btn) return;
+        const dir = Number(btn.dataset.dir) || 1;
+        const step = Math.max(220, scroller.clientWidth * 0.82);
+        scroller.scrollBy({
+          left: dir * step,
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      });
+
+      scroller.addEventListener("scroll", syncSlider, { passive: true });
+      new ResizeObserver(syncSlider).observe(scroller);
+      syncSlider();
+    });
+  }
+
+  /* 7. Mobile "View All" Menu Toggle After Top 3 Items */
+  function initMobileMenuExpand() {
+    const buttons = Array.from(document.querySelectorAll(".menu-expand-btn"));
+    buttons.forEach((btn) => {
+      const targetId = btn.getAttribute("aria-controls");
+      const grid = targetId ? document.getElementById(targetId) : null;
+      if (!grid) return;
+
+      btn.addEventListener("click", () => {
+        const collapsed = grid.classList.toggle("is-mobile-collapsed");
+        const expanded = !collapsed;
+        btn.setAttribute("aria-expanded", String(expanded));
+        btn.textContent = expanded ? btn.dataset.collapseLabel : btn.dataset.expandLabel;
+        if (collapsed) {
+          const menuTop = document.getElementById("menu-tabs-shell");
+          menuTop?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      });
+    });
+  }
+
   initResponsiveHeader();
   initMenuTabsAndSearch();
   initDishDialog();
   initCopyPhone();
+  initMobileSliders();
+  initMobileMenuExpand();
 })();
